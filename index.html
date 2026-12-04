@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#23394f">
+  <title>Placeholder Title</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <h1>Placeholder Title</h1>
+      <nav class="topbar-links" aria-label="Game">
+        <a href="scenarios.html">All scenarios</a>
+        <button class="restart" id="restart" type="button" disabled>Start over</button>
+      </nav>
+    </header>
+
+    <main class="game">
+      <section class="profile" aria-label="Character">
+        <div class="profile-name">
+          <h2 id="character-name">Your life</h2>
+        </div>
+        <p class="profile-age">Age <strong id="age"></strong></p>
+      </section>
+
+      <section class="story" aria-label="Life journal" tabindex="0">
+        <ol class="timeline" id="timeline" role="list" aria-live="polite" aria-relevant="additions"></ol>
+        <section class="scenario" id="scenario" aria-labelledby="scenario-title" hidden>
+          <p class="eyebrow" id="scenario-setting"></p>
+          <h2 id="scenario-title" tabindex="-1"></h2>
+          <p id="scenario-description"></p>
+          <p id="scenario-question" hidden>What will you do?</p>
+          <div class="choices" id="choices" role="group" aria-label="What will you do?"></div>
+        </section>
+        <p class="hint" id="hint" role="status">Loading scenarios...</p>
+      </section>
+
+      <section class="dashboard" aria-label="Game controls and stats">
+        <div class="actions">
+          <button class="primary" id="age-up" type="button" disabled>Begin at age 7</button>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <label for="wellbeing">Wellbeing</label>
+            <progress id="wellbeing" max="100"></progress>
+            <span id="wellbeing-value" aria-hidden="true"></span>
+          </div>
+          <div class="stat">
+            <label for="connection">Connection</label>
+            <progress id="connection" max="100"></progress>
+            <span id="connection-value" aria-hidden="true"></span>
+          </div>
+          <div class="stat">
+            <label for="confidence">Confidence</label>
+            <progress id="confidence" max="100"></progress>
+            <span id="confidence-value" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

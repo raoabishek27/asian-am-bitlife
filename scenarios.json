@@ -1,0 +1,1084 @@
+{
+  "names": [
+    "Alex Chen",
+    "Jamie Lin",
+    "Robin Wu"
+  ],
+  "scope": {
+    "playable_ages": {
+      "min": 7,
+      "max": 17
+    }
+  },
+  "stats": {
+    "wellbeing": {
+      "label": "Wellbeing",
+      "initial": 60,
+      "definition": "Current emotional energy, enjoyment, and ability to manage stress."
+    },
+    "connection": {
+      "label": "Connection",
+      "initial": 50,
+      "definition": "Access to two-sided trustworthy relationships and practical social support."
+    },
+    "confidence": {
+      "label": "Confidence",
+      "initial": 50,
+      "definition": "Current belief that one can learn, choose, ask for help, and set boundaries."
+    }
+  },
+  "stat_rules": {
+    "min": 0,
+    "max": 100
+  },
+  "scheduler": {
+    "mode": "fixed_age_schedule",
+    "schedule": [
+      {
+        "age": 7,
+        "scenario_id": "name"
+      },
+      {
+        "age": 8,
+        "scenario_id": "lunch"
+      },
+      {
+        "age": 9,
+        "scenario_id": "contest"
+      },
+      {
+        "age": 10,
+        "scenario_id": "math"
+      },
+      {
+        "age": 11,
+        "scenario_id": "origin"
+      },
+      {
+        "age": 12,
+        "scenario_id": "success"
+      },
+      {
+        "age": 13,
+        "scenario_id": "culture_day"
+      },
+      {
+        "age": 14,
+        "scenario_id": "project"
+      },
+      {
+        "age": 15,
+        "scenario_id": "assumption"
+      },
+      {
+        "age": 16,
+        "scenario_id": "jokes"
+      },
+      {
+        "age": 17,
+        "scenario_id": "film_night"
+      }
+    ],
+    "bias_category_cap": {
+      "max_consecutive": 2
+    }
+  },
+  "recovery_actions": [
+    {
+      "id": "rest",
+      "text": "Take a quiet break.",
+      "outcome": {
+        "text": "You give yourself time to recover without having to solve anything right now.",
+        "stat_changes": {
+          "wellbeing": 3
+        },
+        "effect_reasons": {
+          "wellbeing": "You felt better after taking a break."
+        }
+      }
+    },
+    {
+      "id": "connect",
+      "text": "Check in with a trusted person.",
+      "outcome": {
+        "text": "You share as much as you want with someone who listens.",
+        "stat_changes": {
+          "connection": 2,
+          "wellbeing": 1
+        },
+        "effect_reasons": {
+          "connection": "You spent time with someone who listens to you.",
+          "wellbeing": "Talking about it helped you feel better."
+        }
+      }
+    },
+    {
+      "id": "small_goal",
+      "text": "Practice one small thing you chose.",
+      "outcome": {
+        "text": "You practice a manageable skill without needing to beat anyone else.",
+        "stat_changes": {
+          "confidence": 2,
+          "wellbeing": 1
+        },
+        "effect_reasons": {
+          "confidence": "You practiced a skill you chose.",
+          "wellbeing": "You enjoyed practicing without worrying about a competition."
+        }
+      }
+    },
+    {
+      "id": "skip",
+      "text": "Continue without an extra activity.",
+      "outcome": {
+        "text": "You move on at your own pace.",
+        "stat_changes": {},
+        "effect_reasons": {}
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "name",
+      "title": "\"Let me know if I'm saying your name right...\"",
+      "age_range": {
+        "min": 7,
+        "max": 10
+      },
+      "category": "bias",
+      "prompt": "A classmate keeps shortening your name after you have said what you prefer to be called.",
+      "learning_point": "You decide what you want to be called.",
+      "choices": [
+        {
+          "id": "correct",
+          "text": "Say your name again and ask them to use it.",
+          "outcomes": [
+            {
+              "probability": 0.75,
+              "text": "They apologize and practice until they get it right.",
+              "stat_changes": {
+                "confidence": 4,
+                "connection": 3
+              },
+              "effect_reasons": {
+                "confidence": "Your stated preference is respected.",
+                "connection": "The classmate demonstrates consideration towards you."
+              }
+            },
+            {
+              "probability": 0.25,
+              "text": "They brush it off, despite being clear about what you wanted.",
+              "stat_changes": {
+                "confidence": 2,
+                "wellbeing": -3
+              },
+              "effect_reasons": {
+                "confidence": "You successfully stated a boundary despite the outcome.",
+                "wellbeing": "Being brushed off hurt."
+              }
+            }
+          ]
+        },
+        {
+          "id": "adult",
+          "text": "Ask the teacher to help everyone practice names.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "The teacher helps the class practice everyone's names.",
+              "stat_changes": {
+                "connection": 4,
+                "wellbeing": 2
+              },
+              "effect_reasons": {
+                "connection": "An adult provided you with concrete support.",
+                "wellbeing": "The burden is shared among your classmates."
+              }
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "text": "Sit with a friend and decide whether to address it later.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "Your friend uses your name correctly and says they can back you up next time.",
+              "stat_changes": {
+                "connection": 3,
+                "wellbeing": 2
+              },
+              "effect_reasons": {
+                "connection": "A peer offered you specific support.",
+                "wellbeing": "A supportive break provides relief."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "title": "Any food that I do not recognize is beyond alien.",
+      "age_range": {
+        "min": 7,
+        "max": 11
+      },
+      "category": "bias",
+      "prompt": "Your classmates say your lunch smells weird. You liked your food a moment ago, but now, others are watching.",
+      "learning_point": "Unfamiliar food is by no means bad food.",
+      "choices": [
+        {
+          "id": "boundary",
+          "text": "Say, \"You do not have to like it, but please do not make fun of my lunch.\"",
+          "outcomes": [
+            {
+              "probability": 0.7,
+              "text": "They stop. Your classmates actually agree, and lunch becomes comfortable again.",
+              "stat_changes": {
+                "confidence": 4,
+                "connection": 2,
+                "wellbeing": 2
+              },
+              "effect_reasons": {
+                "confidence": "You practiced a clear boundary.",
+                "connection": "Your classmates backed you up!",
+                "wellbeing": "The situation at hand became managable."
+              }
+            },
+            {
+              "probability": 0.3,
+              "text": "Your classmates are undisturbed by your confrontation. It takes adult supervision to stop the commotion.",
+              "stat_changes": {
+                "confidence": -1,
+                "wellbeing": -3,
+                "connection": 1
+              },
+              "effect_reasons": {
+                "confidence": "Your attempt at establishing a boundary failed.",
+                "wellbeing": "The intervention doesn't stop the discomfort.",
+                "connection": "An adult listened to you and intervened, despite your classmates' behavior."
+              }
+            }
+          ]
+        },
+        {
+          "id": "friend",
+          "text": "Move to a trusted friend and eat there.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "Your friend makes room and talks about recess, allowing you enjoy the rest of your meal.",
+              "stat_changes": {
+                "wellbeing": 4,
+                "connection": 3
+              },
+              "effect_reasons": {
+                "wellbeing": "Your friend was able to make your lunch comfortable.",
+                "connection": "Your friend was very welcoming to you, despite your classmates' behavior."
+              }
+            }
+          ]
+        },
+        {
+          "id": "explain",
+          "text": "Explain what the food is.",
+          "outcomes": [
+            {
+              "probability": 0.65,
+              "text": "Your classmates asks respectful questions, and you exchange stories about favorite meals.",
+              "stat_changes": {
+                "connection": 4,
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "connection": "You are able to have a reciprocal exchange with peers.",
+                "confidence": "You established conversation on your own terms."
+              }
+            },
+            {
+              "probability": 0.35,
+              "text": "Your peers are uninterested. At least you were able to finish your lunch without issue.",
+              "stat_changes": {},
+              "effect_reasons": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contest",
+      "title": "Your word is... torhinolaryngologist!",
+      "age_range": {
+        "min": 9,
+        "max": 15
+      },
+      "category": "ordinary",
+      "prompt": "You are entering the school spelling bee! You have time for exactly one more activity before the event. No more, no less.",
+      "learning_point": "Practice helps, but it doesn't guarantee a prize.",
+      "choices": [
+        {
+          "id": "practice",
+          "text": "Practice a few problems, but not enough to disturb your sleep.",
+          "outcomes": [
+            {
+              "probability": 0.6,
+              "text": "You place well and feel proud of what practice helped you do.",
+              "stat_changes": {
+                "confidence": 4,
+                "wellbeing": 2
+              },
+              "effect_reasons": {
+                "confidence": "You saw your practice contribute to your performance.",
+                "wellbeing": "Like any child, your placement feels very rewarding."
+              }
+            },
+            {
+              "probability": 0.4,
+              "text": "You do not place, but spell words you thought seemed perplexing. Nevertheless, you are disappointed",
+              "stat_changes": {
+                "confidence": 3,
+                "wellbeing": -2
+              },
+              "effect_reasons": {
+                "confidence": "You improved your skills despite the ranking.",
+                "wellbeing": "Your placement feels quite diminishing."
+              }
+            }
+          ]
+        },
+        {
+          "id": "friends",
+          "text": "Practice together with friends.",
+          "outcomes": [
+            {
+              "probability": 0.5,
+              "text": "Your group's practice helps you place. You celebrate together.",
+              "stat_changes": {
+                "connection": 3,
+                "confidence": 3,
+                "wellbeing": 2
+              },
+              "effect_reasons": {
+                "connection": "Working together strengthens your friendships.",
+                "confidence": "You see your learning translate into performance.",
+                "wellbeing": "What child doesn't enjoy celebration?"
+              }
+            },
+            {
+              "probability": 0.5,
+              "text": "You do not place. Your friends shrug it off and invite you to play afterward.",
+              "stat_changes": {
+                "connection": 4
+              },
+              "effect_reasons": {
+                "connection": "Your friends continue supporting one another after a loss."
+              }
+            }
+          ]
+        },
+        {
+          "id": "rest",
+          "text": "Rest tonight and compete with your current preparation.",
+          "outcomes": [
+            {
+              "probability": 0.4,
+              "text": "You place well and enjoy the event with plenty of energy.",
+              "stat_changes": {
+                "wellbeing": 4
+              },
+              "effect_reasons": {
+                "wellbeing": "Rest and a satisfying event provide energy to a growing child such as yourself."
+              }
+            },
+            {
+              "probability": 0.6,
+              "text": "You do not place, but have energy to enjoy the rest of the school day.",
+              "stat_changes": {
+                "wellbeing": 3
+              },
+              "effect_reasons": {
+                "wellbeing": "Rest and a satisfying event provide energy to a growing child such as yourself."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "title": "But you are good at math, right?",
+      "age_range": {
+        "min": 9,
+        "max": 13
+      },
+      "category": "bias",
+      "prompt": "You ask for help with fractions. A classmate says, \"But you are Asian. This should be easy for you.\"",
+      "learning_point": "Being told you should already know something can make it harder to ask for help.",
+      "choices": [
+        {
+          "id": "teacher",
+          "text": "Tell the teacher exactly which step is confusing.",
+          "outcomes": [
+            {
+              "probability": 0.8,
+              "text": "The teacher explains it another way. After practice, you solve a similar problem yourself.",
+              "stat_changes": {
+                "confidence": 5,
+                "wellbeing": 2,
+                "connection": 2
+              },
+              "effect_reasons": {
+                "confidence": "You got better with practice.",
+                "wellbeing": "The problem finally made sense to you.",
+                "connection": "Your teacher took the time to help you."
+              }
+            },
+            {
+              "probability": 0.2,
+              "text": "Your teacher gets interrupted, but helps you after class as promised. The wait is frustrating.",
+              "stat_changes": {
+                "confidence": 3,
+                "connection": 2,
+                "wellbeing": -1
+              },
+              "effect_reasons": {
+                "confidence": "You asked for help and made a plan.",
+                "connection": "Your teacher kept their promise to help.",
+                "wellbeing": "Waiting for help frustrated you."
+              }
+            }
+          ]
+        },
+        {
+          "id": "peer",
+          "text": "Ask a friend to work through examples together.",
+          "outcomes": [
+            {
+              "probability": 0.7,
+              "text": "You find the confusing step together and explain different parts to each other.",
+              "stat_changes": {
+                "confidence": 4,
+                "connection": 4
+              },
+              "effect_reasons": {
+                "confidence": "You worked through the problem and learned from it.",
+                "connection": "You and your friend helped each other."
+              }
+            },
+            {
+              "probability": 0.3,
+              "text": "Neither of you understands yet. You write down your questions for the teacher.",
+              "stat_changes": {
+                "connection": 3,
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "connection": "Your friend stuck with you, even when you were both confused.",
+                "confidence": "You figured out what to ask your teacher."
+              }
+            }
+          ]
+        },
+        {
+          "id": "pause",
+          "text": "Take a short break, then try one example using the class notes.",
+          "outcomes": [
+            {
+              "probability": 0.6,
+              "text": "After a break, you notice the missing step and finish one example.",
+              "stat_changes": {
+                "wellbeing": 3,
+                "confidence": 3
+              },
+              "effect_reasons": {
+                "wellbeing": "You felt less stressed after taking a break.",
+                "confidence": "You solved an example that had been confusing you."
+              }
+            },
+            {
+              "probability": 0.4,
+              "text": "The break helps, but the example is still confusing. You mark it to ask about tomorrow.",
+              "stat_changes": {
+                "wellbeing": 2,
+                "confidence": 1
+              },
+              "effect_reasons": {
+                "wellbeing": "You felt better after the break, even if the fractions didn't.",
+                "confidence": "You figured out what to try next."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "origin",
+      "title": "Where are you REALLY from?",
+      "age_range": {
+        "min": 9,
+        "max": 14
+      },
+      "category": "bias",
+      "prompt": "You say you are from Wisconsin. Another student asks, \"No, where are you really from?\"",
+      "learning_point": "Having an Asian family doesn't make you any less American.",
+      "choices": [
+        {
+          "id": "answer",
+          "text": "Say, \"Wisconsin is where I grew up. Were you asking about my family?\"",
+          "outcomes": [
+            {
+              "probability": 0.75,
+              "text": "They explain what they meant, apologize, and ask whether you want to talk about it.",
+              "stat_changes": {
+                "confidence": 3,
+                "connection": 2
+              },
+              "effect_reasons": {
+                "confidence": "You explained what you meant without backing down.",
+                "connection": "Your classmate listened and apologized."
+              }
+            },
+            {
+              "probability": 0.25,
+              "text": "They insist you must be from somewhere else. The comment lingers in the air, and not in a good way...",
+              "stat_changes": {
+                "wellbeing": -3,
+                "confidence": 1
+              },
+              "effect_reasons": {
+                "wellbeing": "Being told you don't belong hurts.",
+                "confidence": "You stood your ground, despite the outcome."
+              }
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "text": "Say, \"I do not want to explain my family right now,\" and change the subject.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "You change the subject and return to your activity.",
+              "stat_changes": {
+                "confidence": 3
+              },
+              "effect_reasons": {
+                "confidence": "You decided what you wanted to share."
+              }
+            }
+          ]
+        },
+        {
+          "id": "checkin",
+          "text": "Later, tell a trusted adult that the question bothered you.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "The adult listens and helps you think of what to say if it happens again.",
+              "stat_changes": {
+                "connection": 4,
+                "wellbeing": 2
+              },
+              "effect_reasons": {
+                "connection": "An adult listened and took your concern seriously.",
+                "wellbeing": "You had someone to talk to about what happened."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "title": "Whose definition of success?",
+      "age_range": {
+        "min": 12,
+        "max": 17
+      },
+      "category": "reflection",
+      "prompt": "At a gathering, an adult praises a cousin's perfect grades and says that should be your goal too. You have worked hard on other things.",
+      "learning_point": "Grades are only one kind of achievement.",
+      "choices": [
+        {
+          "id": "share",
+          "text": "Describe a project you are proud of, even though it did not earn a grade.",
+          "outcomes": [
+            {
+              "probability": 0.65,
+              "text": "The adult asks about your project and notices how much work you put into it.",
+              "stat_changes": {
+                "confidence": 3,
+                "connection": 2,
+                "wellbeing": 2
+              },
+              "effect_reasons": {
+                "confidence": "You spoke up about something you were proud of.",
+                "connection": "The adult took an interest in your work.",
+                "wellbeing": "Your hard work got some recognition!"
+              }
+            },
+            {
+              "probability": 0.35,
+              "text": "The adult goes right back to talking about grades. Disappointing, but you still know how much your project matters to you.",
+              "stat_changes": {
+                "wellbeing": -2,
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "wellbeing": "The adult's dismissal hurts.",
+                "confidence": "You remembered why you were proud of your project."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ally",
+          "text": "Talk afterward with someone who knows your interests.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "They remember your project and help you set a goal that fits what you want to learn.",
+              "stat_changes": {
+                "connection": 4,
+                "confidence": 3
+              },
+              "effect_reasons": {
+                "connection": "Someone who knows you took your interests seriously.",
+                "confidence": "You chose a goal you actually wanted to work toward."
+              }
+            }
+          ]
+        },
+        {
+          "id": "boundary",
+          "text": "Say you do not want to compare grades, then join another activity.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "You join another activity and enjoy yourself. The grades can wait.",
+              "stat_changes": {
+                "wellbeing": 3,
+                "confidence": 3
+              },
+              "effect_reasons": {
+                "wellbeing": "You got a break from the grade comparisons.",
+                "confidence": "You decided when you wanted to talk about school."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "culture_day",
+      "title": "This must really suck for a culturally out-of-touch child",
+      "age_range": {
+        "min": 9,
+        "max": 13
+      },
+      "category": "bias",
+      "prompt": "For a class display, the teacher asks you to explain \"Asian culture.\" You know your own family, not everyone across a whole continent.",
+      "learning_point": "You can't speak for an entire racial group.",
+      "choices": [
+        {
+          "id": "specific",
+          "text": "Offer one family tradition and label it as your family's experience.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "Your teacher explains that families have different traditions and asks the class to use more sources.",
+              "stat_changes": {
+                "confidence": 3,
+                "connection": 2
+              },
+              "effect_reasons": {
+                "confidence": "You explained what you could actually contribute.",
+                "connection": "Your teacher listened instead of expecting you to know everything."
+              }
+            }
+          ]
+        },
+        {
+          "id": "research",
+          "text": "Suggest that the whole class research several places and communities.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "The teacher divides the work fairly. You find out something new alongside everyone else.",
+              "stat_changes": {
+                "connection": 3,
+                "confidence": 3
+              },
+              "effect_reasons": {
+                "connection": "Your classmates shared the work.",
+                "confidence": "Your suggestion made the assignment fairer."
+              }
+            }
+          ]
+        },
+        {
+          "id": "different",
+          "text": "Ask to contribute a hobby or family story instead.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "You bring out your birdwatching notebook. Your classmates didn't know you were into that!",
+              "stat_changes": {
+                "confidence": 3,
+                "wellbeing": 3
+              },
+              "effect_reasons": {
+                "confidence": "You chose what you wanted to share.",
+                "wellbeing": "You got to talk about a hobby you enjoy."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "title": "But you are good at math, right? Part 2.",
+      "age_range": {
+        "min": 11,
+        "max": 16
+      },
+      "category": "bias",
+      "prompt": "Your project group immediately gives you the calculations because you are Asian. You wanted to try presenting.",
+      "learning_point": "You might not try something else just because you're good at one thing.",
+      "choices": [
+        {
+          "id": "request",
+          "text": "Ask to present and explain that you want practice.",
+          "outcomes": [
+            {
+              "probability": 0.7,
+              "text": "The group agrees. You rehearse and deliver a short section successfully.",
+              "stat_changes": {
+                "confidence": 5,
+                "connection": 2
+              },
+              "effect_reasons": {
+                "confidence": "You practiced presenting and pulled it off!",
+                "connection": "Your group gave you a chance to present."
+              }
+            },
+            {
+              "probability": 0.3,
+              "text": "The group resists. You explain your goal to the teacher, who helps everyone share roles.",
+              "stat_changes": {
+                "confidence": 3,
+                "connection": 3,
+                "wellbeing": -1
+              },
+              "effect_reasons": {
+                "confidence": "You asked for help getting a chance to present.",
+                "connection": "Your teacher helped you get a fair share of the work.",
+                "wellbeing": "Arguing for a chance to present wore you out."
+              }
+            }
+          ]
+        },
+        {
+          "id": "rotate",
+          "text": "Suggest that everyone try two roles.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "You each try a new task. Getting organized takes some effort, but everyone gets a turn.",
+              "stat_changes": {
+                "confidence": 4,
+                "connection": 3,
+                "wellbeing": -1
+              },
+              "effect_reasons": {
+                "confidence": "You tried a role you hadn't practiced before.",
+                "connection": "You and your group worked together.",
+                "wellbeing": "Getting everyone organized was tiring."
+              }
+            }
+          ]
+        },
+        {
+          "id": "choose_math",
+          "text": "Choose the calculations because you actually enjoy them, and say why.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "You take the calculations because you enjoy them. Your group agrees to ask first next time.",
+              "stat_changes": {
+                "wellbeing": 3,
+                "confidence": 3
+              },
+              "effect_reasons": {
+                "wellbeing": "You got to do a task you actually liked.",
+                "confidence": "You made it clear that the choice was yours."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assumption",
+      "title": "How the tables have turned",
+      "age_range": {
+        "min": 12,
+        "max": 17
+      },
+      "category": "reflection",
+      "prompt": "You assume another Asian student will want to join your coding team. They say they are more interested in theater.",
+      "learning_point": "Just because you experience stereotypes doesn't exempt you from projecting them onto others.",
+      "choices": [
+        {
+          "id": "repair",
+          "text": "Apologize for assuming, and ask about the play they are working on.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "They tell you about stage lighting and ask about your game. Turns out you had plenty to talk about.",
+              "stat_changes": {
+                "connection": 4,
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "connection": "You took an interest in each other's hobbies.",
+                "confidence": "You admitted your mistake and changed your approach."
+              }
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "text": "Tell them they should try coding anyway because they would probably be good at it.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "They repeat that they are not interested and end the conversation.",
+              "stat_changes": {
+                "connection": -2
+              },
+              "effect_reasons": {
+                "connection": "You ignored their answer, and they didn't appreciate it."
+              }
+            }
+          ]
+        },
+        {
+          "id": "accept",
+          "text": "Accept their answer and invite them to game night instead.",
+          "outcomes": [
+            {
+              "probability": 0.7,
+              "text": "They accept! You find a game you both enjoy.",
+              "stat_changes": {
+                "connection": 3,
+                "wellbeing": 2
+              },
+              "effect_reasons": {
+                "connection": "You invited them without deciding their interests for them.",
+                "wellbeing": "You found something you both enjoyed!"
+              }
+            },
+            {
+              "probability": 0.3,
+              "text": "They are busy, but appreciate that you listened. You leave the invitation open.",
+              "stat_changes": {
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "confidence": "You handled their refusal without pushing."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jokes",
+      "title": "Relax, pal.",
+      "age_range": {
+        "min": 11,
+        "max": 16
+      },
+      "category": "bias",
+      "prompt": "A friend makes a joke about Asian people during lunch. Others laugh, and you feel uncomfortable.",
+      "learning_point": "A joke can hurt even when no harm was intended.",
+      "choices": [
+        {
+          "id": "private",
+          "text": "Talk to your friend privately afterward.",
+          "outcomes": [
+            {
+              "probability": 0.7,
+              "text": "They apologize and stop making the joke. You feel more comfortable around them again.",
+              "stat_changes": {
+                "connection": 4,
+                "confidence": 3,
+                "wellbeing": 1
+              },
+              "effect_reasons": {
+                "connection": "Your friend apologized and actually stopped making the joke.",
+                "confidence": "You told your friend what was bothering you.",
+                "wellbeing": "Your friend's apology helped you feel better."
+              }
+            },
+            {
+              "probability": 0.3,
+              "text": "They call you oversensitive and leave. You feel hurt.",
+              "stat_changes": {
+                "connection": -3,
+                "wellbeing": -3,
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "connection": "Your friend dismissed your feelings and left.",
+                "wellbeing": "Being brushed off hurt.",
+                "confidence": "You spoke up about something that bothered you."
+              }
+            }
+          ]
+        },
+        {
+          "id": "public",
+          "text": "Say, \"Please do not make that joke,\" at the table.",
+          "outcomes": [
+            {
+              "probability": 0.6,
+              "text": "Another friend backs you up. The person apologizes and the group changes the conversation.",
+              "stat_changes": {
+                "connection": 4,
+                "confidence": 3
+              },
+              "effect_reasons": {
+                "connection": "Your friends backed you up at the table.",
+                "confidence": "You asked them to stop making the joke."
+              }
+            },
+            {
+              "probability": 0.4,
+              "text": "The person gets defensive. A different friend sits with you afterward and checks in.",
+              "stat_changes": {
+                "wellbeing": -2,
+                "connection": 2,
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "wellbeing": "Their defensive reaction stressed you out.",
+                "connection": "Another friend checked on you afterward.",
+                "confidence": "You said what bothered you, even if they didn't listen."
+              }
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "text": "Take a break and message a trusted friend or adult.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "They listen and help you figure out what you want to do next.",
+              "stat_changes": {
+                "connection": 4,
+                "wellbeing": 2
+              },
+              "effect_reasons": {
+                "connection": "Someone listened without making you confront your friend.",
+                "wellbeing": "Taking a break and talking helped you feel better."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "film_night",
+      "title": "Yikes...",
+      "age_range": {
+        "min": 12,
+        "max": 17
+      },
+      "category": "reflection",
+      "prompt": "At a student film night, you call an Asian American family story \"embarrassing.\" A friend says it reminds them of people they care about.",
+      "learning_point": "You can criticize a film, but you can't shrug off its meaning for other people.",
+      "choices": [
+        {
+          "id": "listen",
+          "text": "Ask what connected with them and reconsider your wording.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "You still have problems with the film, but now you understand why your friend liked it. You explain your criticism more carefully.",
+              "stat_changes": {
+                "connection": 4,
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "connection": "You listened to your friend without turning it into an argument.",
+                "confidence": "You reconsidered your criticism without pretending to like the film."
+              }
+            }
+          ]
+        },
+        {
+          "id": "dismiss",
+          "text": "Say that people only like it because it is about their culture.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "Your friend stops sharing their reaction. The conversation becomes distant.",
+              "stat_changes": {
+                "connection": -3
+              },
+              "effect_reasons": {
+                "connection": "Dismissing a friend's stated reasons damages trust."
+              }
+            }
+          ]
+        },
+        {
+          "id": "revisit",
+          "text": "Say you need time to think and ask to talk about it tomorrow.",
+          "outcomes": [
+            {
+              "probability": 1,
+              "text": "The next day, you apologize for how you put it. You and your friend compare the scenes that stood out to each of you.",
+              "stat_changes": {
+                "connection": 3,
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "connection": "You came back and talked it through with your friend.",
+                "confidence": "You thought about what you said and apologized."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ui_content": {
+    "intro": {
+      "title": "Placeholder Title",
+      "paragraphs": [
+        "Today, you will follow one fictional Chinese American child in Wisconsin from ages 7 to 17.",
+        "You get to choose how this child will face scenarios addressed within class readings and see how they play out."
+      ],
+      "start_label": "Begin at age 7"
+    },
+    "recovery": {
+      "title": "Intermission ",
+      "prompt": "Choose one activity, or continue without one."
+    },
+    "journal": {
+      "reflection_label": "Reflection",
+      "effect_reasons_label": "Why did the stats change?"
+    },
+    "ending": {
+      "title": "Conclusion",
+      "text": "Your choices mattered. Unfortunately for you, you were not in charge of everyone else's reactions.",
+      "restart_label": "Try the story again"
+    }
+  }
+}

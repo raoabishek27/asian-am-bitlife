@@ -1,0 +1,1 @@
+My final project is a smaller scoped life simulator game similar to BitLife that teach children about certain modern Asian American stereotypes. This will be done by introducing nuanced scenarios from the lens of race, inspired by Yoko, Lee and Zhou, etc., and showing potential consequences of these scenarios. 
