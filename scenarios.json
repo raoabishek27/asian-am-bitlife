@@ -88,7 +88,7 @@
       "id": "rest",
       "text": "Take a quiet break.",
       "outcome": {
-        "text": "You give yourself time to recover without having to solve anything right now.",
+        "text": "You give yourself time to recover. You feel the troubles belittling your mind float away.",
         "stat_changes": {
           "wellbeing": 3
         },
@@ -101,14 +101,14 @@
       "id": "connect",
       "text": "Check in with a trusted person.",
       "outcome": {
-        "text": "You share as much as you want with someone who listens.",
+        "text": "You share as much as you want with someone who listens without judgement.",
         "stat_changes": {
           "connection": 2,
           "wellbeing": 1
         },
         "effect_reasons": {
           "connection": "You spent time with someone who listens to you.",
-          "wellbeing": "Talking about it helped you feel better."
+          "wellbeing": "Talking about it helped you feel better about yourself."
         }
       }
     },
@@ -116,14 +116,14 @@
       "id": "small_goal",
       "text": "Practice one small thing you chose.",
       "outcome": {
-        "text": "You practice a manageable skill without needing to beat anyone else.",
+        "text": "You practice a manageable skill of your own volition.",
         "stat_changes": {
           "confidence": 2,
           "wellbeing": 1
         },
         "effect_reasons": {
-          "confidence": "You practiced a skill you chose.",
-          "wellbeing": "You enjoyed practicing without worrying about a competition."
+          "confidence": "You practiced a skill you chose and improved.",
+          "wellbeing": "You enjoyed practicing without dreading about a competition."
         }
       }
     },
@@ -131,7 +131,7 @@
       "id": "skip",
       "text": "Continue without an extra activity.",
       "outcome": {
-        "text": "You move on at your own pace.",
+        "text": "You move on at your own pace. It's okay to do nothing.",
         "stat_changes": {},
         "effect_reasons": {}
       }
@@ -166,14 +166,14 @@
             },
             {
               "probability": 0.25,
-              "text": "They brush it off, despite being clear about what you wanted.",
+              "text": "They brush it off. You just wanted them to respect a part of your identity.",
               "stat_changes": {
                 "confidence": 2,
                 "wellbeing": -3
               },
               "effect_reasons": {
-                "confidence": "You successfully stated a boundary despite the outcome.",
-                "wellbeing": "Being brushed off hurt."
+                "confidence": "You successfully stated your boundaries.",
+                "wellbeing": "Being brushed off hurts."
               }
             }
           ]
@@ -186,12 +186,10 @@
               "probability": 1,
               "text": "The teacher helps the class practice everyone's names.",
               "stat_changes": {
-                "connection": 4,
-                "wellbeing": 2
+                "connection": 4
               },
               "effect_reasons": {
-                "connection": "An adult provided you with concrete support.",
-                "wellbeing": "The burden is shared among your classmates."
+                "connection": "An adult provided you with concrete support."
               }
             }
           ]
@@ -202,7 +200,7 @@
           "outcomes": [
             {
               "probability": 1,
-              "text": "Your friend uses your name correctly and says they can back you up next time.",
+              "text": "Your friend uses your name correctly and says they can back you up next time. My man.",
               "stat_changes": {
                 "connection": 3,
                 "wellbeing": 2
@@ -218,7 +216,7 @@
     },
     {
       "id": "lunch",
-      "title": "Any food that I do not recognize is beyond alien.",
+      "title": "Is any food you do not recognize beyond alien?",
       "age_range": {
         "min": 7,
         "max": 11
@@ -232,7 +230,7 @@
           "outcomes": [
             {
               "probability": 0.7,
-              "text": "They stop. Your classmates actually agree, and lunch becomes comfortable again.",
+              "text": "They stop. Your classmates actually agree, and the uneasiness of your lunch is gone.",
               "stat_changes": {
                 "confidence": 4,
                 "connection": 2,
@@ -262,11 +260,11 @@
         },
         {
           "id": "friend",
-          "text": "Move to a trusted friend and eat there.",
+          "text": "Move to a trusted friend and eat there instead.",
           "outcomes": [
             {
               "probability": 1,
-              "text": "Your friend makes room and talks about recess, allowing you enjoy the rest of your meal.",
+              "text": "Your friend makes room and talks about recess and other child things, allowing you enjoy the rest of your meal.",
               "stat_changes": {
                 "wellbeing": 4,
                 "connection": 3
@@ -333,14 +331,12 @@
             },
             {
               "probability": 0.35,
-              "text": "The adult goes right back to talking about grades. Disappointing, but you still know how much your project matters to you.",
+              "text": "The adult goes right back to talking about grades. Ugh, you know you shouldn't have bothered.",
               "stat_changes": {
-                "wellbeing": -2,
-                "confidence": 2
+                "wellbeing": -2
               },
               "effect_reasons": {
-                "wellbeing": "The adult's dismissal hurts.",
-                "confidence": "You remembered why you were proud of your project."
+                "wellbeing": "The adult's dismissal hurts."
               }
             }
           ]
@@ -351,14 +347,14 @@
           "outcomes": [
             {
               "probability": 1,
-              "text": "They remember your project and help you set a goal that fits what you want to learn.",
+              "text": "They remember your project! They go as far as to help you set a goal that fits your interests, which they also remembered.",
               "stat_changes": {
                 "connection": 4,
                 "confidence": 3
               },
               "effect_reasons": {
-                "connection": "Someone who knows you took your interests seriously.",
-                "confidence": "You chose a goal you actually wanted to work toward."
+                "connection": "Someone who knows you took your interests seriously! Seriously, they're a real one.",
+                "confidence": "You know what you strive to work toward."
               }
             }
           ]
@@ -375,7 +371,7 @@
                 "confidence": 3
               },
               "effect_reasons": {
-                "wellbeing": "You got a break from the grade comparisons.",
+                "wellbeing": "You caught a break from the grade comparisons.",
                 "confidence": "You decided when you wanted to talk about school."
               }
             }
@@ -501,7 +497,7 @@
       "choices": [
         {
           "id": "answer",
-          "text": "Say, \"Wisconsin is where I grew up. Were you asking about my family?\"",
+          "text": "Be direct. Say, \"Wisconsin is where I grew up. Were you asking about my family?\"",
           "outcomes": [
             {
               "probability": 0.75,
@@ -512,7 +508,7 @@
               },
               "effect_reasons": {
                 "confidence": "You explained what you meant without backing down.",
-                "connection": "Your classmate listened and apologized."
+                "connection": "Your classmate listened and apologized to you."
               }
             },
             {
@@ -531,7 +527,7 @@
         },
         {
           "id": "decline",
-          "text": "Say, \"I do not want to explain my family right now,\" and change the subject.",
+          "text": "Be dismissive. Say, \"I do not want to explain my family right now,\" and change the subject.",
           "outcomes": [
             {
               "probability": 1,
@@ -547,7 +543,7 @@
         },
         {
           "id": "checkin",
-          "text": "Later, tell a trusted adult that the question bothered you.",
+          "text": "Don't bother. Later, tell a trusted adult that the question bothered you.",
           "outcomes": [
             {
               "probability": 1,
@@ -567,7 +563,7 @@
     },
     {
       "id": "assumption",
-      "title": "How the tables have turned",
+      "title": "How the tables have turned.",
       "age_range": {
         "min": 12,
         "max": 17
@@ -580,7 +576,7 @@
           "outcomes": [
             {
               "probability": 1,
-              "text": "They tell you about stage lighting and ask about your game. Turns out you had plenty to talk about.",
+              "text": "They tell you all about it, and reciprocate by asking about your game. Looks like you got a new friend!",
               "stat_changes": {
                 "connection": 4,
                 "confidence": 2
@@ -594,7 +590,7 @@
         },
         {
           "id": "push",
-          "text": "Tell them they should try coding anyway because they would probably be good at it.",
+          "text": "Tell them they should try coding anyway because they would probably be good at it. I mean, they are Asian, right?",
           "outcomes": [
             {
               "probability": 1,
@@ -626,12 +622,12 @@
             },
             {
               "probability": 0.3,
-              "text": "They are busy, but appreciate that you listened. You leave the invitation open.",
+              "text": "They are busy. You leave the invitation open, though you are unsure if they're still hung over what you said.",
               "stat_changes": {
                 "confidence": 2
               },
               "effect_reasons": {
-                "confidence": "You handled their refusal without pushing."
+                "confidence": "You handled their refusal without issue."
               }
             }
           ]
@@ -640,7 +636,7 @@
     },
     {
       "id": "culture_day",
-      "title": "This must really suck for a culturally out-of-touch child",
+      "title": "You better hope you're not culturally out-of-touch.",
       "age_range": {
         "min": 9,
         "max": 13
