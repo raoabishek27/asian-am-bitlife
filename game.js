@@ -91,7 +91,7 @@ async function loadGame() {
     }
   }
 
-  function addOutcome(heading, outcome, record, reflection) {
+  function addOutcome(heading, outcome, record) {
     const entry = document.createElement("li");
     entry.className = "entry";
     entry.tabIndex = -1;
@@ -122,10 +122,6 @@ async function loadGame() {
       const details = disclosure(entry, journal.effect_reasons_label);
       for (const reason of reasons) addText(details, "p", reason);
     }
-    if (reflection) {
-      addText(disclosure(entry, journal.reflection_label), "p", reflection);
-    }
-
     timeline.append(entry);
     updateStats();
     return entry;
@@ -196,7 +192,7 @@ async function loadGame() {
       const entry = addOutcome(event.title, choice.outcomes[outcomeIndex], {
         eventId: event.id, choiceId: choice.id, outcomeIndex,
         prompt: event.prompt, choiceText: choice.text
-      }, event.learning_point);
+      });
       if ((age - firstAge) % 2 === 0) {
         offerRecovery();
         entry.focus();

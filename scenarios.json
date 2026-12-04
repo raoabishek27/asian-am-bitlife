@@ -1,8 +1,8 @@
 {
   "names": [
-    "Alex Chen",
-    "Jamie Lin",
-    "Robin Wu"
+    "Alex",
+    "Jamie",
+    "Robin"
   ],
   "scope": {
     "playable_ages": {
@@ -44,7 +44,7 @@
       },
       {
         "age": 9,
-        "scenario_id": "contest"
+        "scenario_id": "success"
       },
       {
         "age": 10,
@@ -56,7 +56,7 @@
       },
       {
         "age": 12,
-        "scenario_id": "success"
+        "scenario_id": "assumption"
       },
       {
         "age": 13,
@@ -68,7 +68,7 @@
       },
       {
         "age": 15,
-        "scenario_id": "assumption"
+        "scenario_id": "crush"
       },
       {
         "age": 16,
@@ -147,7 +147,6 @@
       },
       "category": "bias",
       "prompt": "A classmate keeps shortening your name after you have said what you prefer to be called.",
-      "learning_point": "You decide what you want to be called.",
       "choices": [
         {
           "id": "correct",
@@ -226,7 +225,6 @@
       },
       "category": "bias",
       "prompt": "Your classmates say your lunch smells weird. You liked your food a moment ago, but now, others are watching.",
-      "learning_point": "Unfamiliar food is by no means bad food.",
       "choices": [
         {
           "id": "boundary",
@@ -307,98 +305,78 @@
       ]
     },
     {
-      "id": "contest",
-      "title": "Your word is... torhinolaryngologist!",
+      "id": "success",
+      "title": "Whose definition of success?",
       "age_range": {
         "min": 9,
-        "max": 15
+        "max": 17
       },
-      "category": "ordinary",
-      "prompt": "You are entering the school spelling bee! You have time for exactly one more activity before the event. No more, no less.",
-      "learning_point": "Practice helps, but it doesn't guarantee a prize.",
+      "prompt": "At a gathering, an adult praises a cousin's perfect grades and says that should be your goal too. You have worked hard on other things.",
       "choices": [
         {
-          "id": "practice",
-          "text": "Practice a few problems, but not enough to disturb your sleep.",
+          "id": "share",
+          "text": "Describe a project you are proud of, even though it did not earn a grade.",
           "outcomes": [
             {
-              "probability": 0.6,
-              "text": "You place well and feel proud of what practice helped you do.",
+              "probability": 0.65,
+              "text": "The adult asks about your project and notices how much work you put into it.",
               "stat_changes": {
-                "confidence": 4,
+                "confidence": 3,
+                "connection": 2,
                 "wellbeing": 2
               },
               "effect_reasons": {
-                "confidence": "You saw your practice contribute to your performance.",
-                "wellbeing": "Like any child, your placement feels very rewarding."
+                "confidence": "You spoke up about something you were proud of.",
+                "connection": "The adult took an interest in your work.",
+                "wellbeing": "Your hard work got some recognition!"
               }
             },
             {
-              "probability": 0.4,
-              "text": "You do not place, but spell words you thought seemed perplexing. Nevertheless, you are disappointed",
+              "probability": 0.35,
+              "text": "The adult goes right back to talking about grades. Disappointing, but you still know how much your project matters to you.",
               "stat_changes": {
-                "confidence": 3,
-                "wellbeing": -2
+                "wellbeing": -2,
+                "confidence": 2
               },
               "effect_reasons": {
-                "confidence": "You improved your skills despite the ranking.",
-                "wellbeing": "Your placement feels quite diminishing."
+                "wellbeing": "The adult's dismissal hurts.",
+                "confidence": "You remembered why you were proud of your project."
               }
             }
           ]
         },
         {
-          "id": "friends",
-          "text": "Practice together with friends.",
+          "id": "ally",
+          "text": "Talk afterward with someone who knows your interests.",
           "outcomes": [
             {
-              "probability": 0.5,
-              "text": "Your group's practice helps you place. You celebrate together.",
+              "probability": 1,
+              "text": "They remember your project and help you set a goal that fits what you want to learn.",
               "stat_changes": {
-                "connection": 3,
-                "confidence": 3,
-                "wellbeing": 2
+                "connection": 4,
+                "confidence": 3
               },
               "effect_reasons": {
-                "connection": "Working together strengthens your friendships.",
-                "confidence": "You see your learning translate into performance.",
-                "wellbeing": "What child doesn't enjoy celebration?"
-              }
-            },
-            {
-              "probability": 0.5,
-              "text": "You do not place. Your friends shrug it off and invite you to play afterward.",
-              "stat_changes": {
-                "connection": 4
-              },
-              "effect_reasons": {
-                "connection": "Your friends continue supporting one another after a loss."
+                "connection": "Someone who knows you took your interests seriously.",
+                "confidence": "You chose a goal you actually wanted to work toward."
               }
             }
           ]
         },
         {
-          "id": "rest",
-          "text": "Rest tonight and compete with your current preparation.",
+          "id": "boundary",
+          "text": "Say you do not want to compare grades, then join another activity.",
           "outcomes": [
             {
-              "probability": 0.4,
-              "text": "You place well and enjoy the event with plenty of energy.",
+              "probability": 1,
+              "text": "You join another activity and enjoy yourself. The grades can wait.",
               "stat_changes": {
-                "wellbeing": 4
+                "wellbeing": 3,
+                "confidence": 3
               },
               "effect_reasons": {
-                "wellbeing": "Rest and a satisfying event provide energy to a growing child such as yourself."
-              }
-            },
-            {
-              "probability": 0.6,
-              "text": "You do not place, but have energy to enjoy the rest of the school day.",
-              "stat_changes": {
-                "wellbeing": 3
-              },
-              "effect_reasons": {
-                "wellbeing": "Rest and a satisfying event provide energy to a growing child such as yourself."
+                "wellbeing": "You got a break from the grade comparisons.",
+                "confidence": "You decided when you wanted to talk about school."
               }
             }
           ]
@@ -414,7 +392,6 @@
       },
       "category": "bias",
       "prompt": "You ask for help with fractions. A classmate says, \"But you are Asian. This should be easy for you.\"",
-      "learning_point": "Being told you should already know something can make it harder to ask for help.",
       "choices": [
         {
           "id": "teacher",
@@ -521,7 +498,6 @@
       },
       "category": "bias",
       "prompt": "You say you are from Wisconsin. Another student asks, \"No, where are you really from?\"",
-      "learning_point": "Having an Asian family doesn't make you any less American.",
       "choices": [
         {
           "id": "answer",
@@ -590,80 +566,72 @@
       ]
     },
     {
-      "id": "success",
-      "title": "Whose definition of success?",
+      "id": "assumption",
+      "title": "How the tables have turned",
       "age_range": {
         "min": 12,
         "max": 17
       },
-      "category": "reflection",
-      "prompt": "At a gathering, an adult praises a cousin's perfect grades and says that should be your goal too. You have worked hard on other things.",
-      "learning_point": "Grades are only one kind of achievement.",
+      "prompt": "You assume another Asian student will want to join your coding team. They say they are more interested in theater.",
       "choices": [
         {
-          "id": "share",
-          "text": "Describe a project you are proud of, even though it did not earn a grade.",
+          "id": "repair",
+          "text": "Apologize for assuming, and ask about the play they are working on.",
           "outcomes": [
             {
-              "probability": 0.65,
-              "text": "The adult asks about your project and notices how much work you put into it.",
+              "probability": 1,
+              "text": "They tell you about stage lighting and ask about your game. Turns out you had plenty to talk about.",
               "stat_changes": {
-                "confidence": 3,
-                "connection": 2,
-                "wellbeing": 2
-              },
-              "effect_reasons": {
-                "confidence": "You spoke up about something you were proud of.",
-                "connection": "The adult took an interest in your work.",
-                "wellbeing": "Your hard work got some recognition!"
-              }
-            },
-            {
-              "probability": 0.35,
-              "text": "The adult goes right back to talking about grades. Disappointing, but you still know how much your project matters to you.",
-              "stat_changes": {
-                "wellbeing": -2,
+                "connection": 4,
                 "confidence": 2
               },
               "effect_reasons": {
-                "wellbeing": "The adult's dismissal hurts.",
-                "confidence": "You remembered why you were proud of your project."
+                "connection": "You took an interest in each other's hobbies.",
+                "confidence": "You admitted your mistake and changed your approach."
               }
             }
           ]
         },
         {
-          "id": "ally",
-          "text": "Talk afterward with someone who knows your interests.",
+          "id": "push",
+          "text": "Tell them they should try coding anyway because they would probably be good at it.",
           "outcomes": [
             {
               "probability": 1,
-              "text": "They remember your project and help you set a goal that fits what you want to learn.",
+              "text": "They repeat that they are not interested and end the conversation.",
               "stat_changes": {
-                "connection": 4,
-                "confidence": 3
+                "connection": -2
               },
               "effect_reasons": {
-                "connection": "Someone who knows you took your interests seriously.",
-                "confidence": "You chose a goal you actually wanted to work toward."
+                "connection": "You ignored their answer, and they didn't appreciate it."
               }
             }
           ]
         },
         {
-          "id": "boundary",
-          "text": "Say you do not want to compare grades, then join another activity.",
+          "id": "accept",
+          "text": "Accept their answer and invite them to game night instead.",
           "outcomes": [
             {
-              "probability": 1,
-              "text": "You join another activity and enjoy yourself. The grades can wait.",
+              "probability": 0.7,
+              "text": "They accept! You find a game you both enjoy.",
               "stat_changes": {
-                "wellbeing": 3,
-                "confidence": 3
+                "connection": 3,
+                "wellbeing": 2
               },
               "effect_reasons": {
-                "wellbeing": "You got a break from the grade comparisons.",
-                "confidence": "You decided when you wanted to talk about school."
+                "connection": "You invited them without deciding their interests for them.",
+                "wellbeing": "You found something you both enjoyed!"
+              }
+            },
+            {
+              "probability": 0.3,
+              "text": "They are busy, but appreciate that you listened. You leave the invitation open.",
+              "stat_changes": {
+                "confidence": 2
+              },
+              "effect_reasons": {
+                "confidence": "You handled their refusal without pushing."
               }
             }
           ]
@@ -679,7 +647,6 @@
       },
       "category": "bias",
       "prompt": "For a class display, the teacher asks you to explain \"Asian culture.\" You know your own family, not everyone across a whole continent.",
-      "learning_point": "You can't speak for an entire racial group.",
       "choices": [
         {
           "id": "specific",
@@ -746,7 +713,6 @@
       },
       "category": "bias",
       "prompt": "Your project group immediately gives you the calculations because you are Asian. You wanted to try presenting.",
-      "learning_point": "You might not try something else just because you're good at one thing.",
       "choices": [
         {
           "id": "request",
@@ -821,74 +787,96 @@
       ]
     },
     {
-      "id": "assumption",
-      "title": "How the tables have turned",
+      "id": "crush",
+      "title": "This was smoother in your head.",
       "age_range": {
-        "min": 12,
+        "min": 13,
         "max": 17
       },
-      "category": "reflection",
-      "prompt": "You assume another Asian student will want to join your coding team. They say they are more interested in theater.",
-      "learning_point": "Just because you experience stereotypes doesn't exempt you from projecting them onto others.",
+      "prompt": "For weeks, you've had a crush on an Asian American classmate who reminds you of a romantic lead in a show you like. You've barely spoken. When you're paired for an assignment, they're louder and more competitive than you imagined. You have fun, but none of your rehearsed conversations happen.",
       "choices": [
         {
-          "id": "repair",
-          "text": "Apologize for assuming, and ask about the play they are working on.",
+          "id": "ask",
+          "text": "Ask if they'd like to go on a date after school.",
           "outcomes": [
             {
-              "probability": 1,
-              "text": "They tell you about stage lighting and ask about your game. Turns out you had plenty to talk about.",
+              "probability": 0.6,
+              "text": "They say yes! You get bubble tea after school and spend half the time arguing about which movie to watch next. This isn't how you pictured the date, but you want another one.",
               "stat_changes": {
-                "connection": 4,
+                "wellbeing": 3,
+                "connection": 3,
                 "confidence": 2
               },
               "effect_reasons": {
-                "connection": "You took an interest in each other's hobbies.",
-                "confidence": "You admitted your mistake and changed your approach."
+                "wellbeing": "You enjoyed the date, even with a few awkward moments.",
+                "connection": "You found out more about each other.",
+                "confidence": "You said how you felt instead of rehearsing it again."
               }
-            }
-          ]
-        },
-        {
-          "id": "push",
-          "text": "Tell them they should try coding anyway because they would probably be good at it.",
-          "outcomes": [
+            },
             {
-              "probability": 1,
-              "text": "They repeat that they are not interested and end the conversation.",
+              "probability": 0.4,
+              "text": "They say they like talking to you, but aren't interested in a date. It stings. You finish the assignment together, with a little awkwardness and no dramatic exit.",
               "stat_changes": {
-                "connection": -2
+                "wellbeing": -2,
+                "confidence": 2
               },
               "effect_reasons": {
-                "connection": "You ignored their answer, and they didn't appreciate it."
+                "wellbeing": "Getting turned down was disappointing.",
+                "confidence": "You asked and handled an answer you were hoping not to hear."
               }
             }
           ]
         },
         {
-          "id": "accept",
-          "text": "Accept their answer and invite them to game night instead.",
+          "id": "know_them",
+          "text": "Keep talking and get to know them before deciding whether to say anything.",
           "outcomes": [
             {
-              "probability": 0.7,
-              "text": "They accept! You find a game you both enjoy.",
+              "probability": 0.65,
+              "text": "You spend the next week talking after class. Their terrible puns definitely weren't part of your imagined romance. Somehow, you look forward to them anyway.",
               "stat_changes": {
                 "connection": 3,
                 "wellbeing": 2
               },
               "effect_reasons": {
-                "connection": "You invited them without deciding their interests for them.",
-                "wellbeing": "You found something you both enjoyed!"
+                "connection": "You spent time together beyond the assignment.",
+                "wellbeing": "You enjoyed discovering things you actually liked about them."
               }
             },
             {
-              "probability": 0.3,
-              "text": "They are busy, but appreciate that you listened. You leave the invitation open.",
+              "probability": 0.35,
+              "text": "After a few more conversations, you realize you don't enjoy their competitive streak as much as you first thought. You still get along in class, but the crush starts to fade.",
               "stat_changes": {
                 "confidence": 2
               },
               "effect_reasons": {
-                "confidence": "You handled their refusal without pushing."
+                "confidence": "You figured out what you wanted instead of trying to make the crush work."
+              }
+            }
+          ]
+        },
+        {
+          "id": "keep_private",
+          "text": "Keep the crush to yourself for now. You liked imagining the two of you together.",
+          "outcomes": [
+            {
+              "probability": 0.7,
+              "text": "You finish the assignment and keep saying hi in class. The crush gives you something pleasant to daydream about. You still don't know what a date with them would actually be like.",
+              "stat_changes": {
+                "wellbeing": 1
+              },
+              "effect_reasons": {
+                "wellbeing": "You enjoyed having a crush without deciding what to do about it."
+              }
+            },
+            {
+              "probability": 0.3,
+              "text": "You spend a week replaying a joke they made during the assignment. Then they mention having a crush on someone else. Apparently, the conversation meant something different to each of you.",
+              "stat_changes": {
+                "wellbeing": -2
+              },
+              "effect_reasons": {
+                "wellbeing": "You'd hoped their attention meant they liked you back."
               }
             }
           ]
@@ -904,7 +892,6 @@
       },
       "category": "bias",
       "prompt": "A friend makes a joke about Asian people during lunch. Others laugh, and you feel uncomfortable.",
-      "learning_point": "A joke can hurt even when no harm was intended.",
       "choices": [
         {
           "id": "private",
@@ -999,9 +986,7 @@
         "min": 12,
         "max": 17
       },
-      "category": "reflection",
       "prompt": "At a student film night, you call an Asian American family story \"embarrassing.\" A friend says it reminds them of people they care about.",
-      "learning_point": "You can criticize a film, but you can't shrug off its meaning for other people.",
       "choices": [
         {
           "id": "listen",
@@ -1072,7 +1057,6 @@
       "prompt": "Choose one activity, or continue without one."
     },
     "journal": {
-      "reflection_label": "Reflection",
       "effect_reasons_label": "Why did the stats change?"
     },
     "ending": {
